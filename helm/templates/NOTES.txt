@@ -6,14 +6,14 @@ NOTES.txt
 
     export APP_HOST=$(kubectl get route {{ include "syson.fullname" . }} -o jsonpath='{.spec.host}')
 
-    echo "http://$APP_HOST"
+    echo "https://$APP_HOST"
 
 {{- else }}
 
     export POD_NAME=$(kubectl get pods --namespace {{ .Release.Namespace }} -l "app.kubernetes.io/name={{ include "syson.name" . }},app.kubernetes.io/instance={{ .Release.Name }}" -o jsonpath="{.items[0].metadata.name}")
 
     echo "Visit http://127.0.0.1:8080 to use your application"
-    
+
     kubectl --namespace {{ .Release.Namespace }} port-forward $POD_NAME 8080:{{ .Values.app.service.port }}
 
 {{- end }}
