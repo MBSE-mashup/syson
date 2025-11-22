@@ -100,7 +100,7 @@ spec:
               value: "{{ .Values.database.password }}"
           volumeMounts:
             - name: postgres-storage
-              mountPath: /var/lib/postgresql/data
+              mountPath: /var/lib/postgresql
       volumes:
         - name: postgres-storage
           {{- if .Values.database.persistence.enabled }}
